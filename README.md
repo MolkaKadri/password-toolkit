@@ -18,3 +18,20 @@ password-toolkit/
 ├── main.py        # CLI menu & module integration
 ├── .gitignore
 └── README.md
+## 🚀 How to Run
+
+### Prerequisites
+- **Python 3** installed (no external libraries required).
+
+### Option 1: Using Git
+```bash
+git clone [https://github.com/MolkaKadri/password-toolkit.git](https://github.com/MolkaKadri/password-toolkit.git)
+cd password-toolkit
+python main.py
+```
+*(On Linux/macOS, use `python3 main.py`.)*
+
+### Option 2: Download ZIP (without Git)
+1. Click the green **`<> Code`** button above, then **`Download ZIP`**.
+2. Extract the folder and open a terminal inside it.
+3. Run `python main.py`.
