@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from checker import evaluate_password, progress_bar
 from generator import generate_password
 
 
@@ -60,7 +61,20 @@ def handle_generate() -> None:
 
 def handle_check() -> None:
     print("\n--- Check Password Strength ---")
-    print("  Strength checker module will be added by Part 2.")
+    while True:
+        password = input("Enter password to check: ")
+        if password.strip() != "":
+            break
+        print("  Please enter a non-empty password.")
+
+    result = evaluate_password(password)
+    print("\n  --- Strength Report ---")
+    print(f"  Strength : {result['level']} {progress_bar(result['score'])}")
+    print(f"  Entropy  : {result['entropy']} bits")
+    if result["patterns"]:
+        print("  Alerts   : " + ", ".join(result["patterns"]))
+    else:
+        print("  Alerts   : No weak pattern detected")
 
 
 def main() -> None:
